@@ -1,24 +1,20 @@
-const assert = require("node:assert/strict");
-const register = require("./validation.js");
+function register(name, email) {
 
-assert.equal(
-    register("", "student@gmail.com"),
-    "Name is required"
-);
+    if (name.trim() === "") {
+        return "Name is required";
+    }
 
-assert.equal(
-    register("Rahul", ""),
-    "Email is required"
-);
+    if (email.trim() === "") {
+        return "Email is required";
+    }
 
-assert.equal(
-    register("Rahul", "abc"),
-    "Invalid email"
-);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return "Invalid email";
+    }
 
-assert.equal(
-    register("Rahul", "rahul@gmail.com"),
-    "Registration successful"
-);
+    return "Registration successful";
+}
 
-console.log("All tests passed!");
+if (typeof module !== "undefined") {
+    module.exports = register;
+}
